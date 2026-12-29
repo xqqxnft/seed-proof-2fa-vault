@@ -48,7 +48,7 @@ function createMockSnap(dialogResponse: unknown): {
   return { provider, dialogCalls, events };
 }
 
-const RECIPIENT = '0x1111111111111111111111111111111111111111';
+const RECIPIENT = '0xD99D1c33F9fC3444f8101754aBC46c52416550D1'; // PancakeSwap V2 Router, BSC Testnet
 
 function transferRequest(id: string, account: string, method: string, origin = 'https://app.example') {
   return {
@@ -69,7 +69,7 @@ function transferRequest(id: string, account: string, method: string, origin = '
   };
 }
 
-test('listAccounts returns live 0x3333 ERC-4337 Smart2FAAccount after createAccount', async () => {
+test('listAccounts returns live 0xC8f5…1b4C ERC-4337 Smart2FAAccount after createAccount', async () => {
   const { provider } = createMockSnap('123456');
   const keyring = new XQ2FAKeyring(provider);
 

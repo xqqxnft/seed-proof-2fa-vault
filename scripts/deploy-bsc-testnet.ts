@@ -133,7 +133,7 @@ async function main() {
   let est = { p256: 800_000n, vault: 5_000_000n, account: 4_200_000n };
   try {
     const p256Gas = await provider.estimateGas({ from: estFrom, data: p256Art.bytecode });
-    const dummy = linkBytecode(vaultArt.bytecode, "0x" + "11".repeat(20), vaultRefs);
+    const dummy = linkBytecode(vaultArt.bytecode, "0xD02d9F89D6b9bde89693b90dF94f9eDA6eCC1187", vaultRefs);
     const vaultGas = await provider.estimateGas({ from: estFrom, data: ethers.concat([dummy, new ethers.Interface(vaultArt.abi).encodeDeploy([ethers.Wallet.createRandom().address, LARGE_THRESHOLD])]) });
     est = { p256: p256Gas, vault: vaultGas, account: est.account };
   } catch { /* keep conservative defaults */ }

@@ -3,12 +3,12 @@
 (() => {
   "use strict";
 
-  const RPC = "https://ethereum-rpc.publicnode.com";
-  const PRICE = "https://api.coinbase.com/v2/prices/ETH-USD/spot";
+  const RPC = "https://bsc-testnet-rpc.publicnode.com";
+  const PRICE = "https://api.coinbase.com/v2/prices/BNB-USD/spot";
   const LOCAL_BASES = ["http://127.0.0.1:8813", "http://localhost:8813"];
-  const SMART = "0x3333333333333333333333333333333333333333";
-  const EOA = "0x1111111111111111111111111111111111111111";
-  const VAULT = "0x2222222222222222222222222222222222222222";
+  const SMART = "0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C";
+  const EOA = "0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC";
+  const VAULT = "0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6";
   const SEL_ACTIVE_POLICY = "0xcf6a1fa0"; // activePolicy()
   const SEL_EXECUTE_WITH_2FA = "0x8296e56d"; // executeWith2FA(address,uint256,bytes,(...))
   const STORE_KEY = "xqWatchAddresses";
@@ -64,15 +64,15 @@
     return p;
   }
 
-  // wei -> decimal ETH string (no floating point loss for display)
+  // wei -> decimal tBNB string (no floating point loss for display)
   function fmtEth(wei, dp = 6) {
-    if (wei == null) return "— ETH";
+    if (wei == null) return "— tBNB";
     const neg = wei < 0n; if (neg) wei = -wei;
     const base = 10n ** 18n;
     const whole = wei / base;
     let frac = (wei % base).toString().padStart(18, "0").slice(0, dp).replace(/0+$/, "");
     if (frac.length < 2) frac = frac.padEnd(2, "0");
-    return (neg ? "-" : "") + whole.toString() + "." + frac + " ETH";
+    return (neg ? "-" : "") + whole.toString() + "." + frac + " tBNB";
   }
   function fmtUsd(wei, price) {
     if (wei == null || price == null) return "$—";
@@ -140,7 +140,7 @@
   async function refresh() {
     const btn = $("#btn-refresh"); btn.classList.add("spin");
     const status = $("#portfolio-status");
-    status.textContent = "Refreshing live Mainnet data…";
+    status.textContent = "Refreshing live BSC Testnet data…";
     const balances = new Map();
     let priceErr = null, balErr = null;
     try { lastPrice = await getPrice(); } catch (e) { priceErr = e; }
@@ -159,13 +159,13 @@
     if (eb != null) total += eb;
     for (const a of watch) { const w = balances.get(a.toLowerCase()); if (w == null) complete = false; else total += w; }
     $("#total-usd").textContent = complete ? fmtUsd(total, lastPrice) : "$—";
-    $("#total-eth").textContent = complete ? fmtEth(total, 8) : "— ETH";
+    $("#total-eth").textContent = complete ? fmtEth(total, 8) : "— tBNB";
     $("#price-line").textContent = lastPrice != null
-      ? "ETH/USD spot: $" + lastPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " · Coinbase"
-      : "ETH/USD spot: unavailable";
+      ? "BNB/USD spot: $" + lastPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " · Coinbase (reference price; tBNB has no monetary value)"
+      : "BNB/USD spot: unavailable";
     renderWatchList(balances);
     const now = new Date().toLocaleTimeString("en-GB", { hour12: false });
-    status.textContent = balErr ? "Balance fetch failed — press Refresh to retry." : priceErr ? "Price fetch failed — ETH balances shown. Updated " + now : "Live from Ethereum Mainnet · updated " + now;
+    status.textContent = balErr ? "Balance fetch failed — press Refresh to retry." : priceErr ? "Price fetch failed — tBNB balances shown. Updated " + now : "Live from BSC Testnet · updated " + now;
     btn.classList.remove("spin");
   }
 
@@ -216,7 +216,7 @@
         data: "0x",
         proof: { totpCode: "<6-digit code entered by owner>", totpSecret: "<never stored in extension>", passkey: "<not required: TOTP Only>" },
       },
-      chainId: 1,
+      chainId: 97,
     }, null, 2);
   }
 
@@ -255,7 +255,7 @@
     // 2) Basic input checks (after the 2FA gate).
     if (!isAddr(to)) { showResult("warn", "Check recipient", "Enter a valid 0x recipient address (42 characters)."); $("#send-payload").classList.add("hidden"); return; }
     const wei = ethToWei(amt);
-    if (wei == null || wei <= 0n) { showResult("warn", "Check amount", "Enter an ETH amount greater than 0."); $("#send-payload").classList.add("hidden"); return; }
+    if (wei == null || wei <= 0n) { showResult("warn", "Check amount", "Enter a tBNB amount greater than 0."); $("#send-payload").classList.add("hidden"); return; }
 
     showResult("", "Verifying…", "Checking the TOTP code with the local 2FA verifier.");
     const v = await verifyLocally(code);
@@ -265,9 +265,9 @@
       return;
     }
     if (v.reachable && v.valid) {
-      showResult("ok", "2FA Verified — TOTP accepted", "Verified by local demo " + v.endpoint + ". Prepared executeWith2FA for " + fmtEth(wei, 8) + " to " + short(to) + ". Watch-only extension: nothing was signed or broadcast (0 ETH spent).");
+      showResult("ok", "2FA Verified — TOTP accepted", "Verified by local demo " + v.endpoint + ". Prepared executeWith2FA for " + fmtEth(wei, 8) + " to " + short(to) + ". Watch-only extension: nothing was signed or broadcast (0 tBNB spent).");
     } else {
-      showResult("warn", "6-digit code entered — local demo not reachable", "The local verifier at 127.0.0.1:8813 is not reachable, so the code could not be checked here. Showing the executeWith2FA payload preview. Onchain, Smart2FAAccount still enforces the TOTP policy. Nothing was signed or broadcast (0 ETH spent).");
+      showResult("warn", "6-digit code entered — local demo not reachable", "The local verifier at 127.0.0.1:8813 is not reachable, so the code could not be checked here. Showing the executeWith2FA payload preview. Onchain, Smart2FAAccount still enforces the TOTP policy. Nothing was signed or broadcast (0 tBNB spent).");
     }
     payload.textContent = payloadPreview(to, wei);
     payload.classList.remove("hidden");

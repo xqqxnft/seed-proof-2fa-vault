@@ -16,7 +16,7 @@
         <div class="brand-sub">Seed-proof vault · watch-only</div>
       </div>
       <div class="badges">
-        <span class="pill net"><span class="dot"></span>Ethereum Mainnet</span>
+        <span class="pill net"><span class="dot"></span>BSC Testnet</span>
         <span class="pill lock" id="hdr-lock">TOTP Only · LOCKED</span>
       </div>
     </header>
@@ -36,37 +36,37 @@
             <button class="icon-btn" id="btn-refresh" title="Refresh balances">⟳ Refresh</button>
           </div>
           <div class="total-usd" id="total-usd">$—</div>
-          <div class="total-eth" id="total-eth">— ETH</div>
-          <div class="price-line" id="price-line">ETH/USD spot: loading…</div>
+          <div class="total-eth" id="total-eth">— tBNB</div>
+          <div class="price-line" id="price-line">BNB/USD spot: loading…</div>
         </div>
 
         <div class="acct-grid">
-          <article class="acct smart" data-addr="0x3333333333333333333333333333333333333333">
+          <article class="acct smart" data-addr="0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C">
             <div class="acct-top">
               <span class="acct-kind">Smart Account</span>
               <span class="badge green">TOTP LOCKED</span>
             </div>
             <div class="acct-name">2FA Locked · Smart2FAAccount</div>
-            <button class="addr copy" data-copy="0x3333333333333333333333333333333333333333" title="Click to copy">0x333333…333333 <span class="cp">copy</span></button>
+            <button class="addr copy" data-copy="0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C" title="Click to copy">0xC8f554…ae1b4C <span class="cp">copy</span></button>
             <div class="acct-bal">
-              <span class="bal-eth" id="bal-smart-eth">— ETH</span>
+              <span class="bal-eth" id="bal-smart-eth">— tBNB</span>
               <span class="bal-usd" id="bal-smart-usd">$—</span>
             </div>
-            <a class="scan" href="https://etherscan.io/address/0x3333333333333333333333333333333333333333" target="_blank" rel="noopener noreferrer">View on Etherscan ↗</a>
+            <a class="scan" href="https://testnet.bscscan.com/address/0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C" target="_blank" rel="noopener noreferrer">View on BscScan Testnet ↗</a>
           </article>
 
-          <article class="acct eoa" data-addr="0x1111111111111111111111111111111111111111">
+          <article class="acct eoa" data-addr="0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC">
             <div class="acct-top">
               <span class="acct-kind">EOA Gas Wallet</span>
               <span class="badge gray">GAS RESERVE</span>
             </div>
             <div class="acct-name">Owner test EOA · gas only</div>
-            <button class="addr copy" data-copy="0x1111111111111111111111111111111111111111" title="Click to copy">0x111111…111111 <span class="cp">copy</span></button>
+            <button class="addr copy" data-copy="0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC" title="Click to copy">0x74a3BA…F41cDC <span class="cp">copy</span></button>
             <div class="acct-bal">
-              <span class="bal-eth" id="bal-eoa-eth">— ETH</span>
+              <span class="bal-eth" id="bal-eoa-eth">— tBNB</span>
               <span class="bal-usd" id="bal-eoa-usd">$—</span>
             </div>
-            <a class="scan" href="https://etherscan.io/address/0x1111111111111111111111111111111111111111" target="_blank" rel="noopener noreferrer">View on Etherscan ↗</a>
+            <a class="scan" href="https://testnet.bscscan.com/address/0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC" target="_blank" rel="noopener noreferrer">View on BscScan Testnet ↗</a>
           </article>
         </div>
 
@@ -79,7 +79,7 @@
           <div class="msg small" id="watch-msg"></div>
           <div id="watch-list" class="watch-list"></div>
         </div>
-        <div class="status-line" id="portfolio-status">Loading live Mainnet data…</div>
+        <div class="status-line" id="portfolio-status">Loading live BSC Testnet data…</div>
       </section>
 
       <!-- SEND -->
@@ -87,7 +87,7 @@
         <div class="send-head">
           <div>
             <div class="label">Send with 2FA</div>
-            <div class="muted small">From Smart Account <span class="mono">0x3333…3333</span></div>
+            <div class="muted small">From Smart Account <span class="mono">0xC8f5…1b4C</span></div>
           </div>
           <span class="badge green">TOTP GATE</span>
         </div>
@@ -101,7 +101,7 @@
           <label class="fld">Recipient address
             <input id="send-to" class="mono" placeholder="0x…" spellcheck="false" maxlength="42">
           </label>
-          <label class="fld">Amount (ETH)
+          <label class="fld">Amount (tBNB)
             <input id="send-amount" class="mono" inputmode="decimal" placeholder="0.0001">
           </label>
           <label class="fld">6-digit Google Authenticator TOTP code
@@ -112,7 +112,7 @@
 
         <div class="result hidden" id="send-result"></div>
         <pre class="payload hidden" id="send-payload"></pre>
-        <p class="muted tiny">Watch-only extension: no private key or seed phrase is stored. Nothing is signed or broadcast from this popup, so 0 ETH is spent.</p>
+        <p class="muted tiny">Watch-only extension: no private key or seed phrase is stored. Nothing is signed or broadcast from this popup, so 0 tBNB is spent.</p>
       </section>
 
       <!-- SECURITY -->
@@ -123,9 +123,9 @@
             <button class="icon-btn" id="btn-policy-refresh">⟳</button>
           </div>
           <div class="policy-big" id="policy-name">Reading…</div>
-          <div class="muted small">Locked2FAVault <button class="addr copy inline" data-copy="0x2222222222222222222222222222222222222222">0x22222222…222222 copy</button></div>
+          <div class="muted small">Locked2FAVault <button class="addr copy inline" data-copy="0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6">0x1430d4e1…45E6b6 copy</button></div>
           <div class="muted small mono" id="policy-raw">activePolicy() via eth_call…</div>
-          <a class="scan" href="https://etherscan.io/address/0x2222222222222222222222222222222222222222" target="_blank" rel="noopener noreferrer">Vault on Etherscan ↗</a>
+          <a class="scan" href="https://testnet.bscscan.com/address/0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6" target="_blank" rel="noopener noreferrer">Vault on BscScan Testnet ↗</a>
         </div>
 
         <div class="modes" id="modes">
@@ -137,7 +137,7 @@
 
         <div class="sec-card eip">
           <div class="label">EIP-7851 (Hegotá) readiness</div>
-          <p class="muted small">EIP-7851 lets a classic address deactivate its own key. This vault's 2FA policy contract is designed so the same TOTP / passkey gate can be attached to classic addresses once Hegotá ships. Until then, seed-proof protection applies to the ERC-4337 Smart Account <span class="mono">0x3333…3333</span>.</p>
+          <p class="muted small">EIP-7851 lets a classic address deactivate its own key. This vault's 2FA policy contract is designed so the same TOTP / passkey gate can be attached to classic addresses once Hegotá ships. Until then, seed-proof protection applies to the ERC-4337 Smart Account <span class="mono">0xC8f5…1b4C</span>.</p>
         </div>
       </section>
     </main>

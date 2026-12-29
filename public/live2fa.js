@@ -176,7 +176,7 @@
         publicKey: {
           challenge: crypto.getRandomValues(new Uint8Array(32)),
           rp: { name: "SeedProofVault", id: location.hostname },
-          user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "0x1111…1111", displayName: "SeedProofVault owner" },
+          user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "0x74a3…1cDC", displayName: "SeedProofVault owner" },
           pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
           authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
           timeout: 60000,

@@ -1,15 +1,15 @@
 // Copyright (c) 2026 XQ. All Rights Reserved.
 // Companion UI controller for installing the local XQ 2FA Keyring Snap in MetaMask Flask,
-// registering 0x3333, and approving/rejecting pending MetaMask transfers with 6-digit TOTP
+// registering 0xC8f5…1b4C, and approving/rejecting pending MetaMask transfers with 6-digit TOTP
 // right on this page (no "Go to site" redirect).
 
 (function () {
   const SNAP_ID = 'local:http://localhost:8080';
-  const SMART_ACCOUNT = '0x3333333333333333333333333333333333333333';
-  const VAULT_ADDRESS = '0x2222222222222222222222222222222222222222';
+  const SMART_ACCOUNT = '0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C';
+  const VAULT_ADDRESS = '0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6';
 
   const btnInstall = document.getElementById('btn-install-xq-snap');
-  const btnAdd = document.getElementById('btn-add-3333-account');
+  const btnAdd = document.getElementById('btn-add-smart-account');
   const statusEl = document.getElementById('xq-snap-status');
 
   const pendingBadge = document.getElementById('xq-pending-badge');
@@ -173,7 +173,7 @@
           method: 'wallet_requestSnaps',
           params: { [SNAP_ID]: {} },
         });
-        setStatus('XQ 2FA Keyring Snap installed in MetaMask Flask! Now click "2. Add 0x3333 Account to MetaMask".', false);
+        setStatus('XQ 2FA Keyring Snap installed in MetaMask Flask! Now click "2. Add 0xC8f5…1b4C Account to MetaMask".', false);
       } catch (err) {
         setStatus('Install error: ' + (err && err.message ? err.message : String(err)), true);
       }
@@ -232,7 +232,7 @@
         pendingDetails.innerHTML =
           '<b>From (Smart Account):</b> ' + req.account + '<br>' +
           '<b>To:</b> ' + req.to + '<br>' +
-          '<b>Amount:</b> ' + req.ethAmount + ' ETH (Ethereum Mainnet)';
+          '<b>Amount:</b> ' + req.ethAmount + ' tBNB (BSC Testnet)';
       } else if (holdPendingResult) {
         pendingBox.style.display = 'block';
         pendingEmpty.style.display = 'none';
@@ -338,7 +338,7 @@
         a.style.color = '#4ade80';
         pendingResult.appendChild(document.createTextNode('Sent. '));
         pendingResult.appendChild(a);
-        pendingResult.appendChild(document.createTextNode(' · 0x3333 balance: ' + finalMsg.newBalanceEth + ' ETH'));
+        pendingResult.appendChild(document.createTextNode(' · 0xC8f5…1b4C balance: ' + finalMsg.newBalanceEth + ' tBNB'));
         if (finalMsg.queuedForTimelock) {
           pendingResult.appendChild(document.createTextNode(' · Large amount placed under a 24-hour time lock.'));
         }

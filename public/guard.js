@@ -183,7 +183,7 @@
   const btnSig = $('btn-xq-sig-check');
   if (btnSig) btnSig.addEventListener('click', () => runSigCheck(sigMethod && sigMethod.value, sigPayload && sigPayload.value, sigOrigin && sigOrigin.value, false));
 
-  const SIWE_PRESET = 'app.uniswap.org wants you to sign in with your Ethereum account:\n0x1111111111111111111111111111111111111111\n\nSign in to Uniswap.\n\nURI: https://app.uniswap.org\nVersion: 1\nChain ID: 1\nNonce: 32891756\nIssued At: 2026-12-25T21:00:00.000Z';
+  const SIWE_PRESET = 'app.uniswap.org wants you to sign in with your Ethereum account:\n0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC\n\nSign in to Uniswap.\n\nURI: https://app.uniswap.org\nVersion: 1\nChain ID: 1\nNonce: 32891756\nIssued At: 2026-12-25T21:00:00.000Z';
   const PERMIT_PRESET = JSON.stringify({
     types: {
       EIP712Domain: [{ name: 'name', type: 'string' }, { name: 'version', type: 'string' }, { name: 'chainId', type: 'uint256' }, { name: 'verifyingContract', type: 'address' }],
@@ -191,7 +191,7 @@
     },
     primaryType: 'Permit',
     domain: { name: 'USD Coin', version: '2', chainId: 1, verifyingContract: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48' },
-    message: { owner: '0x1111111111111111111111111111111111111111', spender: '0x000000000000000000000000000000000000dEaD', value: '115792089237316195423570985008687907853269984665640564039457584007913129639935', nonce: 0, deadline: 1893456000 },
+    message: { owner: '0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC', spender: '0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D', value: '115792089237316195423570985008687907853269984665640564039457584007913129639935', nonce: 0, deadline: 1893456000 },
   }, null, 2);
   document.querySelectorAll('.xq-sig-preset').forEach((b) => {
     b.addEventListener('click', () => {
@@ -205,11 +205,11 @@
   });
 
 
-  // Both accounts (0x3333 Snap Account 1 and 0x1111 Account 1) get the exact same site-trust and signature warnings.
+  // Both accounts (0xC8f5…1b4C Snap Account 1 and 0x74a3…1cDC Account 1) get the exact same site-trust and signature warnings.
   const SCOPE_TEXT = {
-    both: 'Scope: 0x3333 (Snap Account 1) + 0x1111 (Account 1)',
-    '3333': 'Scope: 0x3333 (Snap Account 1) + 0x1111 (Account 1) — the same warnings apply to both accounts',
-    '1111': 'Scope: 0x3333 (Snap Account 1) + 0x1111 (Account 1) — the same warnings apply to both accounts',
+    both: 'Scope: 0xC8f5…1b4C (Snap Account 1) + 0x74a3…1cDC (Account 1)',
+    smart: 'Scope: 0xC8f5…1b4C (Snap Account 1) + 0x74a3…1cDC (Account 1) — the same warnings apply to both accounts',
+    owner: 'Scope: 0xC8f5…1b4C (Snap Account 1) + 0x74a3…1cDC (Account 1) — the same warnings apply to both accounts',
   };
   ['xq-site', 'xq-sig'].forEach((pid) => {
     const sel = $(pid + '-scope');
@@ -340,8 +340,8 @@
   function accountLabel(addr) {
     const a = String(addr || '');
     const l = a.toLowerCase();
-    if (l.startsWith('0x3333')) return a + ' (Snap Account 1)';
-    if (l.startsWith('0x1111')) return a + ' (Account 1)';
+    if (l === '0xc8f554ff40e5aefa2bbc373de7e872b648ae1b4c' || l === '0xc8f5…1b4c') return a + ' (Snap Account 1)';
+    if (l === '0x74a3baedaa5afd637e20a6cd4fe8869982f41cdc' || l === '0x74a3…1cdc') return a + ' (Account 1)';
     return a || 'unknown';
   }
   function fmtTime(ts) {

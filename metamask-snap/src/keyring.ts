@@ -1,6 +1,6 @@
 // Copyright (c) 2026 XQ. All Rights Reserved.
 // XQ 2FA Keyring implementation for MetaMask Snaps (@metamask/keyring-api).
-// Direct Ethereum Mainnet ETH transfer gated by Google Authenticator 6-digit TOTP.
+// Direct BSC Testnet tBNB transfer gated by Google Authenticator 6-digit TOTP.
 
 import type {
   Keyring,
@@ -26,11 +26,11 @@ import {
   parseTotpCode,
 } from './encoding';
 
-export const DEFAULT_SMART_ACCOUNT = '0x3333333333333333333333333333333333333333';
-export const DEFAULT_VAULT_ADDRESS = '0x2222222222222222222222222222222222222222';
+export const DEFAULT_SMART_ACCOUNT = '0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C';
+export const DEFAULT_VAULT_ADDRESS = '0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6';
 export const DEFAULT_ACTIVE_POLICY = 2; // TOTP Only
-export const MAINNET_CHAIN_ID = '0x1';
-export const MAINNET_SCOPE = EthScope.Mainnet; // 'eip155:1'
+export const MAINNET_CHAIN_ID = '0x61';
+export const MAINNET_SCOPE: string = 'eip155:97'; // BSC Testnet
 
 export interface SnapRpcProvider {
   request(args: { method: string; params?: unknown }): Promise<unknown>;
@@ -298,11 +298,11 @@ export class XQ2FAKeyring implements Keyring {
         type: 'prompt',
         content: Box({
           children: [
-            Heading({ children: 'XQ 2FA — Approve ETH Transfer' }),
-            Text({ children: `Network: Ethereum Mainnet (eip155:1)` }),
+            Heading({ children: 'XQ 2FA — Approve tBNB Transfer' }),
+            Text({ children: `Network: BSC Testnet (eip155:97)` }),
             Text({ children: `From: ${account.address}` }),
             Text({ children: `To: ${to}` }),
-            Text({ children: `Amount: ${ethAmount} ETH` }),
+            Text({ children: `Amount: ${ethAmount} tBNB` }),
             Text({ children: `Vault: ${vaultAddr} (Policy 2: Google Authenticator TOTP Only). Nothing is sent without your 6-digit code.` }),
           ],
         }),
@@ -364,7 +364,7 @@ export class XQ2FAKeyring implements Keyring {
       }
       const totpCode = await this.#promptForTotp(account, to, valueWei);
       if (totpCode === null) {
-        const reason = '2FA TOTP verification required — invalid or canceled 6-digit code. Transaction blocked before reaching Ethereum.';
+        const reason = '2FA TOTP verification required — invalid or canceled 6-digit code. Transaction blocked before reaching BSC Testnet.';
         state.requests[request.id] = {
           request,
           status: 'rejected',
@@ -424,7 +424,7 @@ export class XQ2FAKeyring implements Keyring {
       return response;
     }
 
-    throw new Error(`Unsupported method '${method}' — XQ 2FA Keyring only permits TOTP-gated Ethereum Mainnet ETH transfers.`);
+    throw new Error(`Unsupported method '${method}' — XQ 2FA Keyring only permits TOTP-gated BSC Testnet tBNB transfers.`);
   }
 
   async approveRequest(

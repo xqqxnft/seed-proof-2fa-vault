@@ -1,13 +1,13 @@
 {
   "version": "0.1.2",
-  "description": "XQ 2FA Keyring Snap for MetaMask — ERC-4337 Smart2FAAccount (0x3333) with Google Authenticator TOTP approval for direct Ethereum Mainnet ETH transfers.",
+  "description": "XQ 2FA Keyring Snap for MetaMask — ERC-4337 Smart2FAAccount (0xC8f5…1b4C) with Google Authenticator TOTP approval for direct BSC Testnet tBNB transfers.",
   "proposedName": "XQ 2FA Keyring",
   "repository": {
     "type": "git",
     "url": "https://github.com/xqqxnft/seed-proof-2fa-vault.git"
   },
   "source": {
-    "shasum": "gVMiEUTyz28Me32hFeYP6jYGLgcc3CIlOYK/cwlTsxo=",
+    "shasum": "wd00vfSJSAwUxKGG18ImKKTDtAfxVrBVXsGHxYnyhgw=",
     "location": {
       "npm": {
         "filePath": "dist/bundle.js",

@@ -3,7 +3,7 @@
 // Copyright (c) 2026 XQ. All Rights Reserved.
 (function () {
   "use strict";
-  const DEMO_OWNER = "0x1111111111111111111111111111111111111111"; // disposable simulation-only test wallet (address only)
+  const DEMO_OWNER = "0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC"; // BSC Testnet deployer burner and owner of the deployed contracts (address only)
   const CHAINS = [
     [56, "BNB Smart Chain"], [97, "BSC Testnet"], [1, "Ethereum"], [42161, "Arbitrum One"],
     [8453, "Base"], [137, "Polygon"], [10, "Optimism"],

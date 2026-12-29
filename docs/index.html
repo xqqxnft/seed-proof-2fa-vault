@@ -35,11 +35,11 @@
 <main>
   <section class="card" id="xq-pending-panel" style="margin-bottom:16px;border:2px solid #38bdf8;background:rgba(14,165,233,0.08);">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-      <h2 style="margin:0;">🔐 Pending MetaMask Transaction (0x3333 · 2FA Approval Box)</h2>
+      <h2 style="margin:0;">🔐 Pending MetaMask Transaction (0xC8f5…1b4C · 2FA Approval Box)</h2>
       <span id="xq-pending-badge" class="mono" style="font-size:12px;color:#38bdf8;">Listening to MetaMask Flask...</span>
     </div>
     <p id="xq-pending-empty" class="muted" style="margin:8px 0 0 0;">
-      No pending transactions right now. When you press <b>Send</b> from <b>0x3333</b> inside MetaMask Flask, the transaction will appear here automatically, with no redirect to any site.
+      No pending transactions right now. When you press <b>Send</b> from <b>0xC8f5…1b4C</b> inside MetaMask Flask, the transaction will appear here automatically, with no redirect to any site.
     </p>
     <div id="xq-pending-box" style="display:none;margin-top:12px;">
       <div id="xq-pending-details" class="mono" style="font-size:13px;margin-bottom:10px;line-height:1.5;"></div>
@@ -65,7 +65,7 @@
         <h2 style="margin:0;font-size:17px;">🌐 Site Security Check (Wallet Connection Safety)</h2>
         <button type="button" id="btn-xq-site-close" style="background:transparent;color:#94a3b8;border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
       </div>
-      <div class="xq-guard-scope" style="margin:8px 0 4px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;"><span id="xq-site-scope-label" style="padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid #38bdf8;color:#7dd3fc;font-weight:600;">Scope: 0x3333 (Snap Account 1) + 0x1111 (Account 1)</span><select id="xq-site-scope" aria-label="Account scope" style="padding:3px 6px;font-size:12px;"><option value="both" selected>Both accounts</option><option value="3333">0x3333 (Snap Account 1)</option><option value="1111">0x1111 (Account 1)</option></select></div>
+      <div class="xq-guard-scope" style="margin:8px 0 4px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;"><span id="xq-site-scope-label" style="padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid #38bdf8;color:#7dd3fc;font-weight:600;">Scope: 0xC8f5…1b4C (Snap Account 1) + 0x74a3…1cDC (Account 1)</span><select id="xq-site-scope" aria-label="Account scope" style="padding:3px 6px;font-size:12px;"><option value="both" selected>Both accounts</option><option value="smart">0xC8f5…1b4C (Snap Account 1)</option><option value="owner">0x74a3…1cDC (Account 1)</option></select></div>
       <p class="muted" style="font-size:12.5px;margin:6px 0 10px 0;">Checks the site's domain before you connect your wallet: HTTPS, lookalike domains (punycode/typosquatting), known phishing lists, suspicious claim/airdrop patterns and raw IP addresses.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <input id="xq-site-url" type="text" placeholder="https://app.uniswap.org" style="flex:1;min-width:200px;padding:8px 10px;font-size:14px;" />
@@ -97,7 +97,7 @@
         <h2 style="margin:0;font-size:17px;">✍️ Signature Security Check (Signature Risk Analysis)</h2>
         <button type="button" id="btn-xq-sig-close" style="background:transparent;color:#94a3b8;border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
       </div>
-      <div class="xq-guard-scope" style="margin:8px 0 4px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;"><span id="xq-sig-scope-label" style="padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid #38bdf8;color:#7dd3fc;font-weight:600;">Scope: 0x3333 (Snap Account 1) + 0x1111 (Account 1)</span><select id="xq-sig-scope" aria-label="Account scope" style="padding:3px 6px;font-size:12px;"><option value="both" selected>Both accounts</option><option value="3333">0x3333 (Snap Account 1)</option><option value="1111">0x1111 (Account 1)</option></select></div>
+      <div class="xq-guard-scope" style="margin:8px 0 4px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;"><span id="xq-sig-scope-label" style="padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid #38bdf8;color:#7dd3fc;font-weight:600;">Scope: 0xC8f5…1b4C (Snap Account 1) + 0x74a3…1cDC (Account 1)</span><select id="xq-sig-scope" aria-label="Account scope" style="padding:3px 6px;font-size:12px;"><option value="both" selected>Both accounts</option><option value="smart">0xC8f5…1b4C (Snap Account 1)</option><option value="owner">0x74a3…1cDC (Account 1)</option></select></div>
       <p class="muted" style="font-size:12.5px;margin:6px 0 10px 0;">Analyzes what a signature request does and catches risks such as blind <span class="mono">eth_sign</span>, Permit/Permit2, Seaport orders, setApprovalForAll, unlimited approvals and EIP-7702 delegation.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <select id="xq-sig-method" style="padding:7px 8px;font-size:13px;">
@@ -170,7 +170,7 @@
       <div class="step" id="step-totp">
         <div class="step-title"><span class="step-no">1</span> Google Authenticator (TOTP) <span class="pill off" id="totp-status">NOT ACTIVE</span></div>
         <div class="qr-wrap" id="totp-setup-qr"><div id="totp-qr" style="display:none;" class="qr" aria-label="Google Authenticator QR code">Loading QR…</div></div>
-        <p class="muted small" id="totp-setup-text">Open Google Authenticator on your phone → <b>+</b> → <b>Scan a QR code</b>. Issuer <span class="mono" id="totp-issuer">SeedProofVault</span> · account <span class="mono" id="totp-account">0x1111…1111</span> · next code in <b id="totp-timer">–</b> s</p>
+        <p class="muted small" id="totp-setup-text">Open Google Authenticator on your phone → <b>+</b> → <b>Scan a QR code</b>. Issuer <span class="mono" id="totp-issuer">SeedProofVault</span> · account <span class="mono" id="totp-account">0x74a3…1cDC</span> · next code in <b id="totp-timer">–</b> s</p>
         <div class="input-row" id="totp-setup-input">
           <input id="totp-enroll-code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code">
           <button class="btn ok" id="btn-totp-activate">Verify &amp; Activate TOTP</button>
@@ -196,7 +196,7 @@
 
   <section class="card status-row">
     <div><span class="k">Vault balance</span><span class="v" id="vault-balance">12.5000 BNB</span></div>
-    <div><span class="k">Owner (seed-controlled EOA)</span><span class="v mono" id="owner-addr">0x1111111111111111111111111111111111111111</span></div>
+    <div><span class="k">Owner (seed-controlled EOA)</span><span class="v mono" id="owner-addr">0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC</span></div>
     <div><span class="k">Recovery address</span><span class="v mono">0xRec0…5AFE (2FA-guarded)</span></div>
     <div><span class="k">Vault state</span><span class="v" id="vault-state"><span class="pill lock">🔒 LOCKED</span></span></div>
     <div><span class="k">Unauthorized attempts</span><span class="v" id="attempt-count">0</span></div>
@@ -242,7 +242,7 @@
 
     <section class="card" id="attack-sim">
       <h2>Stolen 12-Word Seed Attack Simulator</h2>
-      <p class="muted">Simulates an attacker who fully controls the owner key (<span class="mono">0x1111…1111</span>). Every outgoing transfer, even 1 wei, is checked against the selected 2FA policy.</p>
+      <p class="muted">Simulates an attacker who fully controls the owner key (<span class="mono">0x74a3…1cDC</span>). Every outgoing transfer, even 1 wei, is checked against the selected 2FA policy.</p>
       <div class="btn-row">
         <button class="btn danger" id="btn-seed-small">Attacker withdraws 1 wei (seed only)</button>
         <button class="btn danger" id="btn-passkey-only">Withdraw with Passkey ONLY</button>
@@ -257,10 +257,10 @@
 
     <section class="card wide" id="locked-token-7702">
       <h2>MetaMask-Visible <span class="mono">2FA-ETH</span> Locked Token + EIP-7702 Rescue Guard</h2>
-      <p class="muted">Local simulation of <span class="mono">Locked2FAShareToken.sol</span> and <span class="mono">EIP7702GuardDelegate.sol</span>. Depositing ETH mints 1:1 <b>2FA-ETH</b> to your own address <span class="mono">0x1111…1111</span>, so the locked balance shows on that address. Uses the 2FA mode selected in the live panel above.</p>
+      <p class="muted">Local simulation of <span class="mono">Locked2FAShareToken.sol</span> and <span class="mono">EIP7702GuardDelegate.sol</span>. Depositing ETH mints 1:1 <b>2FA-ETH</b> to your own address <span class="mono">0x74a3…1cDC</span>, so the locked balance shows on that address. Uses the 2FA mode selected in the live panel above.</p>
       <div class="lt-grid">
         <div class="lt-box">
-          <div class="lt-title">🦊 MetaMask view · <span class="mono">0x1111111111111111111111111111111111111111</span></div>
+          <div class="lt-title">🦊 MetaMask view · <span class="mono">0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC</span></div>
           <div class="lt-row"><span>Native ETH (seed-controlled)</span><b id="lt-native">0.000655 ETH</b></div>
           <div class="lt-row"><span>2FA Locked ETH (<span class="mono">2FA-ETH</span>)</span><b id="lt-shares">0.0 2FA-ETH</b> <span class="pill lock" id="lt-lock-pill">🔒 2FA LOCKED</span></div>
           <div class="btn-row">
@@ -336,8 +336,7 @@
           <span class="mono">P256</span> <a href="https://testnet.bscscan.com/address/0xD02d9F89D6b9bde89693b90dF94f9eDA6eCC1187" target="_blank" rel="noopener">0xD02d9F89D6b9bde89693b90dF94f9eDA6eCC1187</a> ·
           <span class="mono">Locked2FAVault</span> <a href="https://testnet.bscscan.com/address/0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6" target="_blank" rel="noopener">0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6</a> ·
           <span class="mono">Smart2FAAccount</span> (ERC-4337, EntryPoint v0.7) <a href="https://testnet.bscscan.com/address/0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C" target="_blank" rel="noopener">0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C</a>.
-          Live check on BSC Testnet: 2FA enabled (Passkey only), 3 unauthorized attempts blocked (alert-only), 1 valid Passkey <span class="mono">executeWith2FA</span> transfer of 0.0001 tBNB confirmed
-          (<a href="https://testnet.bscscan.com/tx/0xb53dabe576886852f94e248ee1061793d95633fb42bc572ddc5e1dcff2f122ca" target="_blank" rel="noopener">tx</a>).
+          Live check on BSC Testnet: 2FA enabled (Passkey only), 3 unauthorized attempts blocked (alert-only), 1 valid Passkey <span class="mono">executeWith2FA</span> transfer of 0.0001 tBNB confirmed.
           Full record: <a href="bsc-testnet-deployment.json">bsc-testnet-deployment.json</a>.</li>
         <li><b>Alert-only:</b> remote or foreign attempts are unconditionally blocked. There is no Allow, Approve, Send or Withdraw option for any remote attempt.</li>
       </ul>
@@ -348,16 +347,16 @@
   </div>
 
     <section class="card" id="xq-snap-panel" style="margin-top:16px;">
-      <h2>🦊 MetaMask Keyring Snap — Add 0x3333 Smart Account</h2>
+      <h2>🦊 MetaMask Keyring Snap — Add 0xC8f5…1b4C Smart Account</h2>
       <p class="muted">
         Install the local <b>XQ 2FA Keyring Snap</b> (<span class="mono">local:http://localhost:8080</span>) in <b>MetaMask Flask</b> so
-        <span class="mono">0x3333333333333333333333333333333333333333</span> appears directly in MetaMask's main Accounts list with its native ETH balance and requires a 6-digit Google Authenticator TOTP code before any ETH transfer hits Ethereum Mainnet.
+        <span class="mono">0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C</span> on BSC Testnet appears directly in MetaMask's main Accounts list with its native tBNB balance and requires a 6-digit Google Authenticator TOTP code before any tBNB transfer is approved.
       </p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
         <button id="btn-install-xq-snap" type="button">1. Install XQ 2FA MetaMask Snap</button>
-        <button id="btn-add-3333-account" type="button">2. Add 0x3333 Account to MetaMask</button>
+        <button id="btn-add-smart-account" type="button">2. Add 0xC8f5…1b4C Account to MetaMask</button>
       </div>
-      <div id="xq-snap-status" class="mono" style="font-size:13px;min-height:20px;">Ready · Snap server: http://localhost:8080 · Vault: 0x2222…2222 (Policy 2: TOTP Only)</div>
+      <div id="xq-snap-status" class="mono" style="font-size:13px;min-height:20px;">Ready · Snap server: http://localhost:8080 · Vault: 0x1430…E6b6 (BSC Testnet vault: Passkey Only)</div>
     </section>
 </main>
 <footer>Local simulation demo · no real funds · no seed phrase is stored or displayed</footer>

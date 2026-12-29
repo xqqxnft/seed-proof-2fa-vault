@@ -1,7 +1,7 @@
 {
   "name": "xq-2fa-keyring-snap",
   "version": "0.1.2",
-  "description": "XQ 2FA Keyring Snap for MetaMask — ERC-4337 Smart2FAAccount (0x3333) with native Google Authenticator TOTP approval dialog. Copyright (c) 2026 XQ. All Rights Reserved.",
+  "description": "XQ 2FA Keyring Snap for MetaMask — ERC-4337 Smart2FAAccount (0xC8f5…1b4C) with native Google Authenticator TOTP approval dialog. Copyright (c) 2026 XQ. All Rights Reserved.",
   "author": "XQ",
   "license": "SEE LICENSE IN ../LICENSE",
   "private": true,

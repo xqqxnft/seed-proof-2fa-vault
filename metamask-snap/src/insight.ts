@@ -1,8 +1,8 @@
 // Copyright (c) 2026 XQ. All Rights Reserved.
 // Native MetaMask insight analysis for the XQ 2FA Keyring Snap.
 // Site Security Check + Signature Security Check + Transaction Security Check, shown inside MetaMask's own
-// signature / transaction confirmation for every account (Snap Account 1 0x3333
-// and Account 1 0x1111 alike). Pure local heuristics: no network, no keys, no storage.
+// signature / transaction confirmation for every account (Snap Account 1 0xC8f5…1b4C
+// and Account 1 0x74a3…1cDC alike). Pure local heuristics: no network, no keys, no storage.
 
 import type { Component } from '@metamask/snaps-sdk';
 import { checkSignature, checkSite, type Risk } from '../../src/security-guard';

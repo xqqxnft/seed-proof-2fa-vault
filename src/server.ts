@@ -32,7 +32,7 @@ function json(res: http.ServerResponse, code: number, body: unknown) {
 
 // ---------------- RFC 6238 TOTP (HMAC-SHA1, 6 digits, 30 s) ----------------
 const TOTP_ISSUER = "SeedProofVault";
-const TOTP_ACCOUNT = "0x1111…1111";
+const TOTP_ACCOUNT = "0x74a3…1cDC";
 const TOTP_PERIOD = 30;
 const TOTP_DIGITS = 6;
 const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -249,7 +249,7 @@ export const server = http.createServer(async (req, res) => {
       track: "BNB Privacy Hackathon — Zama Confidential Onchain Finance ($10,000 cUSDT, BSC Testnet)",
       license: "All Rights Reserved — Source-Available for Hackathon Judging & Non-Commercial Evaluation Only",
       copyright: "Copyright (c) 2026 XQ",
-      demoOwner: "0x1111111111111111111111111111111111111111",
+      demoOwner: "0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC",
       compiler: artifact?.compiler ?? null,
       deployedBytes: artifact ? artifact.deployedBytecode.length / 2 - 1 : null,
       withdrawalRule: "Every withdrawal requires BOTH Fingerprint Passkey (P-256) AND Google Authenticator TOTP; optional Zama confidential passphrase is an extra layer only.",

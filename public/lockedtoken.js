@@ -34,7 +34,7 @@
     $("#g-deleg").textContent = st.delegated === "guard" ? "0xef0100‖EIP7702GuardDelegate" : st.delegated === "attacker" ? "0xef0100‖UNKNOWN delegate" : "no delegation";
     $("#g-status").textContent = st.delegated === "guard" ? "guard delegation OK" : "🚨 unexpected delegation change — alert-only, rescue prepared";
   }
-  $("#lt-deposit").onclick = () => { st.shares += 0.0005; log("deposit(): minted 0.0005 2FA-ETH to 0x1111…1111 (balanceOf(owner) = " + fmt(st.shares) + ")", "ok"); render(); };
+  $("#lt-deposit").onclick = () => { st.shares += 0.0005; log("deposit(): minted 0.0005 2FA-ETH to 0x74a3…1cDC (balanceOf(owner) = " + fmt(st.shares) + ")", "ok"); render(); };
   const blockedMove = (what, sel) => () => {
     log("⛔ " + what + " → REVERTED TransferLockedBy2FA() — 2FA-ETH balance unchanged (" + fmt(st.shares) + ")", "blocked");
     alertOnly(what + " attempted with the 12-word seed only (" + sel + ") — blocked by the 2FA lock.");
@@ -59,7 +59,7 @@
     log("✅ executeWith2FA: valid " + mode() + " proof → delegated call executed (0.0001 ETH)", "ok");
     render();
   };
-  $("#g-swap").onclick = () => { st.delegated = "attacker"; log("🚨 rescue-watcher: DELEGATION_REPLACED detected → alert-only notification; unsigned emergencyRescueToRecovery prepared for recovery address", "blocked"); alertOnly("Unexpected EIP-7702 delegation change on 0x1111…1111."); render(); };
+  $("#g-swap").onclick = () => { st.delegated = "attacker"; log("🚨 rescue-watcher: DELEGATION_REPLACED detected → alert-only notification; unsigned emergencyRescueToRecovery prepared for recovery address", "blocked"); alertOnly("Unexpected EIP-7702 delegation change on 0x74a3…1cDC."); render(); };
   $("#g-rescue").onclick = () => { const b = st.guardBal; st.guardBal = 0; log("emergencyRescueToRecovery: swept " + fmt(b) + " ETH strictly to vault.recoveryAddress()", "ok"); render(); };
   $("#g-reset").onclick = () => { st.delegated = "guard"; st.guardBal = 0.0003; $("#lt-log").innerHTML = '<li class="muted">No actions yet.</li>'; render(); };
   render();

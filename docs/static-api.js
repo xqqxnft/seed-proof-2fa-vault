@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var TOTP_ISSUER = "SeedProofVault";
-  var TOTP_ACCOUNT = "0x1111\u20261111";
+  var TOTP_ACCOUNT = "0x74a3…1cDC";
   var PERIOD = 30, DIGITS = 6;
   var B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
   var K_SECRET = "xq_static_totp_secret_v1", K_ENROLLED = "xq_static_totp_enrolled_v1", K_USED = "xq_static_totp_used_v1";
@@ -136,7 +136,7 @@
         track: "BNB Privacy Hackathon \u2014 Zama Confidential Onchain Finance ($10,000 cUSDT, BSC Testnet)",
         license: "All Rights Reserved \u2014 Source-Available for Hackathon Judging & Non-Commercial Evaluation Only",
         copyright: "Copyright (c) 2026 XQ",
-        demoOwner: "0x1111111111111111111111111111111111111111",
+        demoOwner: "0x74a3BAEDaA5AfD637E20A6cd4Fe8869982F41cDC",
         compiler: null,
         deployedBytes: null,
         withdrawalRule: "Every withdrawal requires BOTH Fingerprint Passkey (P-256) AND Google Authenticator TOTP; optional Zama confidential passphrase is an extra layer only.",

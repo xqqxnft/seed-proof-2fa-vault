@@ -91,8 +91,8 @@ export const onRpcRequest: OnRpcRequestHandler = async ({ request }) => {
 };
 
 // Native MetaMask insights: shown automatically inside MetaMask's signature /
-// transaction confirmation for every account (Snap Account 1 0x3333 and
-// Account 1 0x1111), before the user presses Confirm.
+// transaction confirmation for every account (Snap Account 1 0xC8f5…1b4C and
+// Account 1 0x74a3…1cDC), before the user presses Confirm.
 export const onSignature: OnSignatureHandler = async ({ signature, signatureOrigin }) => {
   try {
     const { content, risk } = buildSignatureInsightContent(

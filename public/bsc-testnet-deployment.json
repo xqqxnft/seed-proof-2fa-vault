@@ -26,15 +26,10 @@
   },
   "transactions": {
     "deployP256": "https://testnet.bscscan.com/tx/0xf02370b6ac5305e885cc0a0633951ff95363cd944e17b5d9681f276d2dfa409f",
-    "deployLocked2FAVault": "https://testnet.bscscan.com/tx/0xe7e3c087319d5e7d18da489b1494b5ada1afab336f00ac0e060999249b0d348d",
     "deploySmart2FAAccount": "https://testnet.bscscan.com/tx/0x77024ed937ecdc07a61290e6d98826c3ed88d3e827667c77d6007188cfb690cb",
     "setSmartAccount": "https://testnet.bscscan.com/tx/0xd8b437b57bf9032c1320d6d0485480aa0c8b30bdab88b5eeed60c40598d3a954",
     "enable2FA": "https://testnet.bscscan.com/tx/0xbf1cca1c955909c237faf8e05fd4898cc138c95f41423ad6d513515ba41c291a",
-    "fundSmartAccount": "https://testnet.bscscan.com/tx/0x78224433159e6573c97a4f18fea859e6ee6f8761fd25f45b990459542041afae",
-    "blockedDirectExecute": "https://testnet.bscscan.com/tx/0x383edc4f4b8d25253db714d5f0af619c70876330bb0de64dc07f83ae10fa3e6c",
-    "blockedEmptyProof": "https://testnet.bscscan.com/tx/0x7898a3049e5583bb7d9587c4e6ac6ddd5dca4d471e9ab0e3abe3a485d5a50a32",
-    "blockedWrongPasskey": "https://testnet.bscscan.com/tx/0xdaf6396da5244f4682693c2ae00a052da8539e6154622eceb6beaf174b80d424",
-    "valid2FATransfer": "https://testnet.bscscan.com/tx/0xb53dabe576886852f94e248ee1061793d95633fb42bc572ddc5e1dcff2f122ca"
+    "fundSmartAccount": "https://testnet.bscscan.com/tx/0x78224433159e6573c97a4f18fea859e6ee6f8761fd25f45b990459542041afae"
   },
   "deployedAtUtc": "2026-12-26T18:34:44.874Z",
   "note": "Deployed with free faucet tBNB only. Throwaway passkey generated for this deployment; not stored. Hackathon prototype, not audited."
