@@ -1,0 +1,7 @@
+node_modules/
+artifacts/
+deployments/
+metamask-snap/dist/
+.i18n-backup/
+*.zip
+*.log

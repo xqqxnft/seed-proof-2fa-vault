@@ -1,0 +1,44 @@
+{
+  "version": "0.1.2",
+  "description": "XQ 2FA Keyring Snap for MetaMask — ERC-4337 Smart2FAAccount (0x3333) with Google Authenticator TOTP approval for direct Ethereum Mainnet ETH transfers.",
+  "proposedName": "XQ 2FA Keyring",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xqqxnft/seed-proof-2fa-vault.git"
+  },
+  "source": {
+    "shasum": "gVMiEUTyz28Me32hFeYP6jYGLgcc3CIlOYK/cwlTsxo=",
+    "location": {
+      "npm": {
+        "filePath": "dist/bundle.js",
+        "iconPath": "images/icon.svg",
+        "packageName": "xq-2fa-keyring-snap",
+        "registry": "https://registry.npmjs.org/"
+      }
+    }
+  },
+  "initialPermissions": {
+    "endowment:keyring": {
+      "allowedOrigins": [
+        "http://localhost:8813",
+        "http://127.0.0.1:8813"
+      ]
+    },
+    "endowment:rpc": {
+      "dapps": true,
+      "snaps": false
+    },
+    "snap_dialog": {},
+    "snap_manageState": {},
+    "snap_manageAccounts": {},
+    "endowment:network-access": {},
+    "endowment:signature-insight": {
+      "allowSignatureOrigin": true
+    },
+    "endowment:transaction-insight": {
+      "allowTransactionOrigin": true
+    }
+  },
+  "platformVersion": "13.0.1",
+  "manifestVersion": "0.1"
+}

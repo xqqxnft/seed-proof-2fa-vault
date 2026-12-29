@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed-Proof 2FA Locked Wallet Vault</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1220'/><path d='M16 5l9 4v7c0 6-4 9.5-9 11-5-1.5-9-5-9-11V9z' fill='%2338bdf8'/></svg>">
+</head>
+<body>
+<!-- ALERT-ONLY banner: notification only. No Allow / Approve / Send / Withdraw controls exist here. -->
+<div id="alert-banner" class="alert-banner hidden" role="alert" aria-live="assertive">
+  <div class="alert-inner">
+    <div class="alert-title" id="alert-title">🚨 ALERT: Someone attempted to enter your 12-word seed / access your wallet from another location — Remote access is unconditionally blocked.</div>
+    <div class="alert-sub" id="alert-sub">Someone tried to access your wallet / wrong 2FA — access unconditionally blocked.</div>
+    <div class="alert-details" id="alert-details"></div>
+    <div class="alert-foot">Alert-only notification · zero remote access · no permission can be granted to a remote attempt</div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">🛡️</div>
+    <div>
+      <h1>Seed-Proof 2FA Locked Wallet Vault</h1>
+      <p class="muted">Smart-contract vault · funds stay locked even if the 12-word seed phrase is stolen</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge track">BNB Privacy Hackathon · Zama Confidential Onchain Finance · $10,000 cUSDT · BSC Testnet</span>
+    <span class="badge rights" id="rights-badge">© 2026 XQ · ALL RIGHTS RESERVED</span>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="xq-pending-panel" style="margin-bottom:16px;border:2px solid #38bdf8;background:rgba(14,165,233,0.08);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <h2 style="margin:0;">🔐 Pending MetaMask Transaction (0x3333 · 2FA Approval Box)</h2>
+      <span id="xq-pending-badge" class="mono" style="font-size:12px;color:#38bdf8;">Listening to MetaMask Flask...</span>
+    </div>
+    <p id="xq-pending-empty" class="muted" style="margin:8px 0 0 0;">
+      No pending transactions right now. When you press <b>Send</b> from <b>0x3333</b> inside MetaMask Flask, the transaction will appear here automatically, with no redirect to any site.
+    </p>
+    <div id="xq-pending-box" style="display:none;margin-top:12px;">
+      <div id="xq-pending-details" class="mono" style="font-size:13px;margin-bottom:10px;line-height:1.5;"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="xq-pending-totp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit Google Authenticator code" style="width:240px;padding:8px 10px;font-size:15px;letter-spacing:2px;" />
+        <button id="btn-xq-approve" type="button" style="background:#16a34a;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;">Approve with 2FA</button>
+        <button id="btn-xq-reject" type="button" style="background:#dc2626;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;">Reject / Cancel</button>
+      </div>
+      <div id="xq-pending-result" class="mono" style="font-size:13px;margin-top:8px;"></div>
+    </div>
+    <div id="xq-sent-bar" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(56,189,248,0.22);display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button id="btn-xq-sent-toggle" type="button" style="background:rgba(22,163,74,0.18);color:#4ade80;border:1px solid #22c55e;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;font-size:13px;">✅ Sent Transactions (Last 10 · 0)</button>
+      <button id="btn-xq-site-toggle" type="button" aria-expanded="false" aria-controls="xq-site-check-panel" style="background:rgba(124,58,237,0.18);color:#c4b5fd;border:1px solid #8b5cf6;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;font-size:13px;">🌐 Site Security Check <span id="xq-site-toggle-badge" style="display:none;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;"></span></button>
+      <button id="btn-xq-sig-toggle" type="button" aria-expanded="false" aria-controls="xq-sig-check-panel" style="background:rgba(217,119,6,0.18);color:#fcd34d;border:1px solid #f59e0b;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;font-size:13px;">✍️ Signature Security Check <span id="xq-sig-toggle-badge" style="display:none;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;"></span></button>
+      <div id="xq-last-sent-banner" class="mono" style="font-size:13px;color:#4ade80;display:none;"></div>
+    </div>
+    <div id="xq-sent-list" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(22,163,74,0.08);border:1px solid rgba(34,197,94,0.35);font-size:12.5px;line-height:1.6;"></div>
+  </section>
+
+  <div id="xq-guard-panels" style="display:none;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px;">
+    <section class="card" id="xq-site-check-panel" style="display:none;margin:0;border:2px solid #a78bfa;background:rgba(167,139,250,0.07);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;">🌐 Site Security Check (Wallet Connection Safety)</h2>
+        <button type="button" id="btn-xq-site-close" style="background:transparent;color:#94a3b8;border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
+      </div>
+      <div class="xq-guard-scope" style="margin:8px 0 4px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;"><span id="xq-site-scope-label" style="padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid #38bdf8;color:#7dd3fc;font-weight:600;">Scope: 0x3333 (Snap Account 1) + 0x1111 (Account 1)</span><select id="xq-site-scope" aria-label="Account scope" style="padding:3px 6px;font-size:12px;"><option value="both" selected>Both accounts</option><option value="3333">0x3333 (Snap Account 1)</option><option value="1111">0x1111 (Account 1)</option></select></div>
+      <p class="muted" style="font-size:12.5px;margin:6px 0 10px 0;">Checks the site's domain before you connect your wallet: HTTPS, lookalike domains (punycode/typosquatting), known phishing lists, suspicious claim/airdrop patterns and raw IP addresses.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="xq-site-url" type="text" placeholder="https://app.uniswap.org" style="flex:1;min-width:200px;padding:8px 10px;font-size:14px;" />
+        <button id="btn-xq-site-check" type="button" style="background:#7c3aed;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">Check Site</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="xq-site-preset" data-url="https://app.uniswap.org" style="background:rgba(22,163,74,0.15);color:#4ade80;border:1px solid #22c55e;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">app.uniswap.org (Safe)</button>
+        <button type="button" class="xq-site-preset" data-url="https://claim-airdrop.eligibility.cfd" style="background:rgba(220,38,38,0.15);color:#f87171;border:1px solid #ef4444;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">claim-airdrop.eligibility.cfd (Unsafe)</button>
+      </div>
+      <div id="xq-site-auto" class="mono" style="display:none;font-size:12px;margin-top:8px;color:#c4b5fd;"></div>
+      <div id="xq-site-result" style="display:none;margin-top:12px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="xq-site-badge" style="font-weight:700;padding:4px 12px;border-radius:999px;font-size:13px;"></span>
+          <span id="xq-site-host" class="mono" style="font-size:12.5px;"></span>
+          <span id="xq-site-score" class="mono" style="font-size:12px;color:#94a3b8;"></span>
+        </div>
+        <div id="xq-site-why" style="display:none;margin-top:8px;padding:8px 10px;border-radius:6px;font-weight:600;font-size:13.5px;line-height:1.45;"></div>
+        <div id="xq-site-verdict" style="margin-top:6px;font-size:13px;"></div>
+        <ul id="xq-site-reasons" style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.55;"></ul>
+      </div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(139,92,246,0.25);">
+        <div style="font-size:12px;color:#c4b5fd;font-weight:600;margin-bottom:6px;">Last 10 Sites History</div>
+        <div id="xq-site-history" class="mono" style="font-size:12px;line-height:1.6;color:#cbd5e1;">No sites recorded yet.</div>
+      </div>
+    </section>
+
+    <section class="card" id="xq-sig-check-panel" style="display:none;margin:0;border:2px solid #f59e0b;background:rgba(245,158,11,0.06);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;">✍️ Signature Security Check (Signature Risk Analysis)</h2>
+        <button type="button" id="btn-xq-sig-close" style="background:transparent;color:#94a3b8;border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
+      </div>
+      <div class="xq-guard-scope" style="margin:8px 0 4px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;"><span id="xq-sig-scope-label" style="padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid #38bdf8;color:#7dd3fc;font-weight:600;">Scope: 0x3333 (Snap Account 1) + 0x1111 (Account 1)</span><select id="xq-sig-scope" aria-label="Account scope" style="padding:3px 6px;font-size:12px;"><option value="both" selected>Both accounts</option><option value="3333">0x3333 (Snap Account 1)</option><option value="1111">0x1111 (Account 1)</option></select></div>
+      <p class="muted" style="font-size:12.5px;margin:6px 0 10px 0;">Analyzes what a signature request does and catches risks such as blind <span class="mono">eth_sign</span>, Permit/Permit2, Seaport orders, setApprovalForAll, unlimited approvals and EIP-7702 delegation.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <select id="xq-sig-method" style="padding:7px 8px;font-size:13px;">
+          <option value="personal_sign">personal_sign</option>
+          <option value="eth_signTypedData_v4">eth_signTypedData_v4</option>
+          <option value="eth_sign">eth_sign</option>
+        </select>
+        <input id="xq-sig-origin" type="text" placeholder="Requesting site (optional)" style="flex:1;min-width:180px;padding:7px 10px;font-size:13px;" />
+      </div>
+      <textarea id="xq-sig-payload" rows="5" placeholder="Message to sign or EIP-712 JSON data" style="width:100%;box-sizing:border-box;margin-top:8px;padding:8px 10px;font-size:12.5px;font-family:monospace;"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+        <button id="btn-xq-sig-check" type="button" style="background:#d97706;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">Check Signature</button>
+        <button type="button" class="xq-sig-preset" data-preset="siwe" style="background:rgba(22,163,74,0.15);color:#4ade80;border:1px solid #22c55e;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">SIWE Login Signature (Safe)</button>
+        <button type="button" class="xq-sig-preset" data-preset="permit" style="background:rgba(220,38,38,0.15);color:#f87171;border:1px solid #ef4444;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">ERC-20 Permit Drainer (Unsafe)</button>
+      </div>
+      <div id="xq-sig-auto" class="mono" style="display:none;font-size:12px;margin-top:8px;color:#fcd34d;"></div>
+      <div id="xq-sig-result" style="display:none;margin-top:12px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="xq-sig-badge" style="font-weight:700;padding:4px 12px;border-radius:999px;font-size:13px;"></span>
+          <span id="xq-sig-type" class="mono" style="font-size:12.5px;"></span>
+        </div>
+        <div id="xq-sig-verdict" style="margin-top:6px;font-size:13px;"></div>
+        <div id="xq-sig-purpose" style="margin-top:8px;padding:8px 10px;border-radius:6px;background:rgba(148,163,184,0.12);font-size:13px;line-height:1.45;"><b>What does this signature do?</b> <span id="xq-sig-purpose-text"></span></div>
+        <ul id="xq-sig-reasons" style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.55;"></ul>
+      </div>
+    </section>
+  </div>
+
+  <div id="xq-roadmap-note" class="card" style="margin-bottom:16px;padding:12px 16px;border:1px solid #38bdf8;background:rgba(56,189,248,0.06);font-size:13px;line-height:1.55;">
+    <b>🗺️ Roadmap</b>
+    <div style="margin-top:4px;"><b>Today (Now):</b> Immediate protection, no waiting — real seed-proof 2FA via the ERC-4337 <span class="mono">Smart2FAAccount</span> + MetaMask Keyring Snap.</div>
+    <div style="margin-top:4px;"><b>After Hegotá (EIP-7851 + EIP-8151):</b> Once the upgrade ships, existing standard EOA wallets (e.g. Account 1) will permanently retire their 12-word key and move to native 2FA smart-contract protection without changing the address.</div>
+    <div class="muted" style="margin-top:4px;font-size:11.5px;">© 2026 XQ — All Rights Reserved.</div>
+  </div>
+
+  <!-- LIVE 2FA: real RFC-6238 Google Authenticator TOTP (QR) + real WebAuthn Passkey enrollment, then dual-mandatory send test. -->
+  <section class="card live" id="live-2fa">
+    <div class="live-head">
+      <h2>Live 2FA Enrollment</h2>
+      <span class="badge live-badge">REAL RFC-6238 TOTP · REAL WebAuthn</span>
+    </div>
+    <p class="muted">Set up your Google Authenticator and fingerprint passkey, and choose your 2FA mode below: <b>TOTP Only</b>, <b>Passkey Only</b>, or <b>Both Passkey + TOTP</b>. Outgoing MetaMask transfers are approved in the 2FA Approval Box above only when the factor(s) of the selected mode are verified. The 12-word seed alone (no factor) is always hard-blocked.</p>
+    <div class="mode-row" id="mode-row" role="radiogroup" aria-label="2FA mode">
+      <span class="mode-label">2FA mode:</span>
+      <label class="mode-opt"><input type="radio" name="live-mode" value="totp" checked> ⏱️ TOTP Only</label>
+      <label class="mode-opt"><input type="radio" name="live-mode" value="passkey"> 👆 Passkey Only</label>
+      <label class="mode-opt"><input type="radio" name="live-mode" value="both"> 🛡️ Both Passkey + TOTP</label>
+      <label class="mode-opt"><input type="checkbox" id="live-passphrase-layer"> 🔐 + confidential passphrase (extra layer)</label>
+      <span class="pill lock" id="live-mode-state">Active mode: TOTP Only</span>
+    </div>
+
+    <fieldset id="email-backup-setup" style="margin:14px 0 4px 0;border:1px solid #334155;border-radius:8px;padding:12px 14px;">
+      <legend style="padding:0 6px;">Email Backup &amp; 2FA Recovery <span class="pill off" id="email-backup-pill">OFF</span></legend>
+      <p class="muted small" style="margin-top:0;">Choose during setup: <b>2FA Only</b> is the default (highest security). If the optional <b>2FA + Email Backup</b> is enabled, the backup email can only start a time-locked recovery if 2FA is lost. Email alone can never move funds.</p>
+      <div class="mode-row" role="radiogroup" aria-label="Email backup choice">
+        <label class="mode-opt"><input type="radio" name="email-backup-mode" value="2fa-only" checked> 2FA Only</label>
+        <label class="mode-opt"><input type="radio" name="email-backup-mode" value="2fa-email"> 2FA + Email Backup</label>
+      </div>
+      <div id="email-backup-fields" style="display:none;margin-top:10px;">
+        <label class="fld">Backup email<input id="email-backup-address" type="email" autocomplete="email" placeholder="backup@example.com" spellcheck="false"></label>
+        <p class="muted small">Recovery is time-locked. This choice is stored only on this page; no transaction is sent to Mainnet.</p>
+      </div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn" type="button" id="btn-email-backup-save">Save choice</button>
+      </div>
+      <div class="msg" id="email-backup-msg"></div>
+    </fieldset>
+
+    <div class="live-grid">
+      <div class="step" id="step-totp">
+        <div class="step-title"><span class="step-no">1</span> Google Authenticator (TOTP) <span class="pill off" id="totp-status">NOT ACTIVE</span></div>
+        <div class="qr-wrap" id="totp-setup-qr"><div id="totp-qr" style="display:none;" class="qr" aria-label="Google Authenticator QR code">Loading QR…</div></div>
+        <p class="muted small" id="totp-setup-text">Open Google Authenticator on your phone → <b>+</b> → <b>Scan a QR code</b>. Issuer <span class="mono" id="totp-issuer">SeedProofVault</span> · account <span class="mono" id="totp-account">0x1111…1111</span> · next code in <b id="totp-timer">–</b> s</p>
+        <div class="input-row" id="totp-setup-input">
+          <input id="totp-enroll-code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code">
+          <button class="btn ok" id="btn-totp-activate">Verify &amp; Activate TOTP</button>
+        </div>
+        <div class="msg" id="totp-enroll-msg"></div>
+      </div>
+
+      <div class="step" id="step-passkey">
+        <div class="step-title"><span class="step-no">2</span> Fingerprint / Passkey (WebAuthn) <span class="pill off" id="passkey-status">NOT REGISTERED</span></div>
+        <p class="muted small">Registers a real platform passkey (fingerprint / face / device PIN) through your browser's WebAuthn API. Real biometrics work on <span class="mono">http://localhost:8813</span> or HTTPS in a browser on your own device.</p>
+        <div class="btn-row">
+          <button class="btn ok" id="btn-passkey-register">Register Fingerprint Passkey</button>
+        </div>
+        <div class="msg" id="passkey-msg"></div>
+        <div id="passkey-fallback" class="fallback hidden">
+          <p class="muted small" id="passkey-fallback-text"></p>
+          <button class="btn" id="btn-passkey-sim">Complete Passkey Enrollment (Desktop Simulator)</button>
+        </div>
+        <div class="muted small" id="passkey-detail"></div>
+      </div>
+</div>
+  </section>
+
+  <section class="card status-row">
+    <div><span class="k">Vault balance</span><span class="v" id="vault-balance">12.5000 BNB</span></div>
+    <div><span class="k">Owner (seed-controlled EOA)</span><span class="v mono" id="owner-addr">0x1111111111111111111111111111111111111111</span></div>
+    <div><span class="k">Recovery address</span><span class="v mono">0xRec0…5AFE (2FA-guarded)</span></div>
+    <div><span class="k">Vault state</span><span class="v" id="vault-state"><span class="pill lock">🔒 LOCKED</span></span></div>
+    <div><span class="k">Unauthorized attempts</span><span class="v" id="attempt-count">0</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" id="control-panel">
+      <h2>Selectable 2FA Control Panel</h2>
+      <p class="muted">Flexible policy: you choose <b>Fingerprint Passkey ONLY</b>, <b>Google Authenticator TOTP ONLY</b>, or <b>BOTH Passkey + TOTP</b>. At least one strong factor is always required — the 12-word seed alone can never withdraw. The confidential passphrase is an optional extra layer, never a replacement.</p>
+      <div class="mode-row" id="sim-mode-row">
+        <span class="mode-label">Simulated policy:</span>
+        <label class="mode-opt"><input type="radio" name="sim-mode" value="totp"> TOTP Only</label>
+        <label class="mode-opt"><input type="radio" name="sim-mode" value="passkey"> Passkey Only</label>
+        <label class="mode-opt"><input type="radio" name="sim-mode" value="both" checked> Both Passkey + TOTP</label>
+      </div>
+      <div class="factor mandatory">
+        <div class="f-icon">👆</div>
+        <div class="f-body"><b>Fingerprint / WebAuthn Passkey (P-256)</b><span class="muted">Required when Passkey Only or Both is selected</span></div>
+        <span class="pill on" id="sim-pk-pill">REQUIRED</span>
+      </div>
+      <div class="factor mandatory">
+        <div class="f-icon">⏱️</div>
+        <div class="f-body"><b>Google Authenticator (TOTP)</b><span class="muted">Required when TOTP Only or Both is selected · 6-digit, 30 s, replay-protected</span></div>
+        <span class="pill on" id="sim-totp-pill">REQUIRED</span>
+      </div>
+      <div class="factor">
+        <div class="f-icon">🔐</div>
+        <div class="f-body"><b>Confidential Passphrase (Zama FHE / commit-reveal)</b><span class="muted">Optional extra layer</span></div>
+        <label class="switch"><input type="checkbox" id="toggle-passphrase"><span></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><b>Vault 2FA protection</b><div class="muted" id="twofa-state">ON — exchange-style protected toggle</div></div>
+        <label class="switch big"><input type="checkbox" id="toggle-2fa" checked><span></span></label>
+      </div>
+      <div class="proof-box" id="proof-box">
+        <span class="muted">Prove current 2FA to change protection:</span>
+        <label><input type="checkbox" id="proof-passkey"> Passkey verified</label>
+        <label><input type="checkbox" id="proof-totp"> TOTP verified</label>
+        <button id="btn-apply-toggle" class="btn">Apply change</button>
+      </div>
+      <div class="msg" id="toggle-msg"></div>
+    </section>
+
+    <section class="card" id="attack-sim">
+      <h2>Stolen 12-Word Seed Attack Simulator</h2>
+      <p class="muted">Simulates an attacker who fully controls the owner key (<span class="mono">0x1111…1111</span>). Every outgoing transfer, even 1 wei, is checked against the selected 2FA policy.</p>
+      <div class="btn-row">
+        <button class="btn danger" id="btn-seed-small">Attacker withdraws 1 wei (seed only)</button>
+        <button class="btn danger" id="btn-passkey-only">Withdraw with Passkey ONLY</button>
+        <button class="btn danger" id="btn-totp-only">Withdraw with TOTP ONLY</button>
+        <button class="btn danger" id="btn-seed-disable">Attacker tries to disable 2FA</button>
+        <button class="btn danger" id="btn-foreign">Simulate Foreign Device Connection</button>
+        <button class="btn ok" id="btn-legit">Owner withdraws 0.25 BNB (selected 2FA mode)</button>
+      </div>
+      <ol class="log" id="attack-log"><li class="muted">No attempts yet.</li></ol>
+    </section>
+
+
+    <section class="card wide" id="locked-token-7702">
+      <h2>MetaMask-Visible <span class="mono">2FA-ETH</span> Locked Token + EIP-7702 Rescue Guard</h2>
+      <p class="muted">Local simulation of <span class="mono">Locked2FAShareToken.sol</span> and <span class="mono">EIP7702GuardDelegate.sol</span>. Depositing ETH mints 1:1 <b>2FA-ETH</b> to your own address <span class="mono">0x1111…1111</span>, so the locked balance shows on that address. Uses the 2FA mode selected in the live panel above.</p>
+      <div class="lt-grid">
+        <div class="lt-box">
+          <div class="lt-title">🦊 MetaMask view · <span class="mono">0x1111111111111111111111111111111111111111</span></div>
+          <div class="lt-row"><span>Native ETH (seed-controlled)</span><b id="lt-native">0.000655 ETH</b></div>
+          <div class="lt-row"><span>2FA Locked ETH (<span class="mono">2FA-ETH</span>)</span><b id="lt-shares">0.0 2FA-ETH</b> <span class="pill lock" id="lt-lock-pill">🔒 2FA LOCKED</span></div>
+          <div class="btn-row">
+            <button class="btn" id="lt-deposit">Deposit 0.0005 ETH → mint 2FA-ETH</button>
+            <button class="btn danger" id="lt-send">MetaMask Send 2FA-ETH (seed only)</button>
+            <button class="btn danger" id="lt-approve">MetaMask Approve (seed only)</button>
+            <button class="btn danger" id="lt-transferfrom">transferFrom (seed only)</button>
+            <button class="btn ok" id="lt-redeem">Redeem with selected 2FA</button>
+            <button class="btn danger" id="lt-redeem-bad">Redeem with wrong / missing 2FA</button>
+            <button class="btn panic" id="lt-panic">panicRescue → recovery</button>
+          </div>
+        </div>
+        <div class="lt-box">
+          <div class="lt-title">🛡️ EIP-7702 Rescue Guard · delegation <span class="mono" id="g-deleg">0xef0100‖EIP7702GuardDelegate</span></div>
+          <div class="lt-row"><span>Delegated EOA balance</span><b id="g-bal">0.0003 ETH</b></div>
+          <div class="lt-row"><span>Watcher status</span><b id="g-status">guard delegation OK</b></div>
+          <div class="btn-row">
+            <button class="btn danger" id="g-exec">Seed-only delegated execute</button>
+            <button class="btn ok" id="g-exec2fa">executeWith2FA (selected 2FA)</button>
+            <button class="btn danger" id="g-swap">Attacker replaces delegation</button>
+            <button class="btn panic" id="g-rescue">emergencyRescueToRecovery</button>
+            <button class="btn" id="g-reset">Reset guard</button>
+          </div>
+        </div>
+      </div>
+      <ol class="log" id="lt-log"><li class="muted">No actions yet.</li></ol>
+      <p class="muted" style="font-size:12px">Honest limits: 2FA-ETH is a receipt token backed by ETH held in the token contract; native ETH left on the EOA is still seed-controlled. EIP-7702 code only runs when the EOA is called, and the EOA key can change its own delegation, so the guard protects delegated calls and the watcher alerts + prepares a rescue to the recovery address. Alert-only: no Allow / Approve / Send controls for blocked attempts.</p>
+    </section>
+
+    <section class="card" id="timelock">
+      <h2>24-Hour Time-Lock &amp; Panic Freeze</h2>
+      <p class="muted">Withdrawals above the large-withdrawal threshold (<b id="threshold-label">1.0 BNB</b>) are queued for 24 hours. Executing after 24 h needs Passkey + TOTP again.</p>
+      <div class="btn-row">
+        <button class="btn" id="btn-large">Queue large withdrawal 5 BNB (Passkey + TOTP)</button>
+        <button class="btn" id="btn-advance">⏩ Simulate +24 h</button>
+        <button class="btn" id="btn-execute">Execute queued (Passkey + TOTP)</button>
+        <button class="btn panic" id="btn-panic">Panic Freeze Vault (owner, local)</button>
+        <button class="btn" id="btn-reset">Reset demo</button>
+      </div>
+      <table class="queue" id="queue-table">
+        <thead><tr><th>#</th><th>To</th><th>Amount</th><th>Unlock</th><th>Status</th></tr></thead>
+        <tbody><tr><td colspan="5" class="muted">Queue empty.</td></tr></tbody>
+      </table>
+      <div class="msg" id="timelock-msg"></div>
+    </section>
+
+    <section class="card" id="chains">
+      <h2>Multi-Chain Encrypted Vault Status</h2>
+      <p class="muted">All chains are <b>locked &amp; encrypted by default</b>. Entering the 12-word seed unlocks nothing: zero chain access, zero fund movement until <b>both</b> Fingerprint Passkey and Google Authenticator TOTP are verified together.</p>
+      <table class="chains" id="chain-table">
+        <thead><tr><th>Chain</th><th>Lock</th><th>Encrypted balance handle (Zama FHE)</th><th>Encrypted policy handle</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card wide" id="privacy">
+      <h2>Zama FHE / BSC Testnet Privacy Architecture</h2>
+      <div class="arch">
+        <div class="node">User device<br><small>Passkey · TOTP · hidden passphrase</small></div>
+        <div class="arrow">→</div>
+        <div class="node">Encrypted inputs<br><small>externalEuint* handles + input proof</small></div>
+        <div class="arrow">→</div>
+        <div class="node accent">Locked2FAVault.sol<br><small>IConfidentialVerifier (FHEVM-compatible)</small></div>
+        <div class="arrow">→</div>
+        <div class="node">Zama coprocessor<br><small>homomorphic compare, ebool result</small></div>
+      </div>
+      <ul class="notes">
+        <li><b>Confidential path:</b> passphrase and private large-withdrawal threshold are stored as Zama ciphertext handles; only success/failure becomes public.</li>
+        <li><b>BSC Testnet fallback:</b> commit-reveal — a commitment binding the secret proof to one exact action is mined first, the reveal comes in a later block, so the mempool never leaks a reusable secret. Passphrases rotate after every use.</li>
+        <li><b>Honest privacy note:</b> in the fallback the TOTP secret is stored in contract storage (readable onchain); production privacy for TOTP relies on the Zama FHE path.</li>
+        <li><b>Honest detection note:</b> importing a seed phrase offline leaves no blockchain trace. Detection starts the instant another device connects with the same wallet address (device/session fingerprint mismatch + EOA nonce watchdog) or the instant the stolen seed triggers any unauthorized withdrawal / toggle attempt, which emits the onchain <span class="mono">UnauthorizedAccessAttempt</span> event and increments the failed-attempt counter.</li>
+        <li><b>Deployed on BSC Testnet (chain 97):</b>
+          <span class="mono">P256</span> <a href="https://testnet.bscscan.com/address/0xD02d9F89D6b9bde89693b90dF94f9eDA6eCC1187" target="_blank" rel="noopener">0xD02d9F89D6b9bde89693b90dF94f9eDA6eCC1187</a> ·
+          <span class="mono">Locked2FAVault</span> <a href="https://testnet.bscscan.com/address/0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6" target="_blank" rel="noopener">0x1430d4e105B7936b6c05Fe4725d2d97D2d45E6b6</a> ·
+          <span class="mono">Smart2FAAccount</span> (ERC-4337, EntryPoint v0.7) <a href="https://testnet.bscscan.com/address/0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C" target="_blank" rel="noopener">0xC8f554FF40e5aEfA2BBc373DE7e872b648ae1b4C</a>.
+          Live check on BSC Testnet: 2FA enabled (Passkey only), 3 unauthorized attempts blocked (alert-only), 1 valid Passkey <span class="mono">executeWith2FA</span> transfer of 0.0001 tBNB confirmed
+          (<a href="https://testnet.bscscan.com/tx/0xb53dabe576886852f94e248ee1061793d95633fb42bc572ddc5e1dcff2f122ca" target="_blank" rel="noopener">tx</a>).
+          Full record: <a href="/bsc-testnet-deployment.json">bsc-testnet-deployment.json</a>.</li>
+        <li><b>Alert-only:</b> remote or foreign attempts are unconditionally blocked. There is no Allow, Approve, Send or Withdraw option for any remote attempt.</li>
+      </ul>
+      <div class="rights-panel">
+        <b>© 2026 XQ — All Rights Reserved.</b> Source-Available for Hackathon Judging &amp; Non-Commercial Evaluation Only. No MIT / Apache / permissive license. <a href="/LICENSE.txt">LICENSE</a>
+      </div>
+    </section>
+  </div>
+
+    <section class="card" id="xq-snap-panel" style="margin-top:16px;">
+      <h2>🦊 MetaMask Keyring Snap — Add 0x3333 Smart Account</h2>
+      <p class="muted">
+        Install the local <b>XQ 2FA Keyring Snap</b> (<span class="mono">local:http://localhost:8080</span>) in <b>MetaMask Flask</b> so
+        <span class="mono">0x3333333333333333333333333333333333333333</span> appears directly in MetaMask's main Accounts list with its native ETH balance and requires a 6-digit Google Authenticator TOTP code before any ETH transfer hits Ethereum Mainnet.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+        <button id="btn-install-xq-snap" type="button">1. Install XQ 2FA MetaMask Snap</button>
+        <button id="btn-add-3333-account" type="button">2. Add 0x3333 Account to MetaMask</button>
+      </div>
+      <div id="xq-snap-status" class="mono" style="font-size:13px;min-height:20px;">Ready · Snap server: http://localhost:8080 · Vault: 0x2222…2222 (Policy 2: TOTP Only)</div>
+    </section>
+</main>
+<footer>Local simulation demo · no real funds · no seed phrase is stored or displayed</footer>
+<script src="app.js"></script>
+<script src="live2fa.js"></script>
+<script src="lockedtoken.js"></script>
+<script src="snap.js"></script>
+<script src="guard.js"></script>
+</body>
+</html>

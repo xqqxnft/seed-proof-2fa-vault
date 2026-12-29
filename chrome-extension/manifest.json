@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "XQ 2FA Smart Wallet",
+  "version": "1.0.0",
+  "description": "Watch-only 2FA smart wallet: live Ethereum Mainnet balances and a TOTP-gated send panel. No private keys or seed phrases are stored. Copyright (c) 2026 XQ. All Rights Reserved.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "XQ 2FA Smart Wallet",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://ethereum-rpc.publicnode.com/*",
+    "https://api.coinbase.com/*",
+    "http://127.0.0.1:8813/*",
+    "http://localhost:8813/*"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

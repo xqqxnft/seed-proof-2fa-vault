@@ -1,0 +1,32 @@
+{
+  "name": "xq-2fa-keyring-snap",
+  "version": "0.1.2",
+  "description": "XQ 2FA Keyring Snap for MetaMask — ERC-4337 Smart2FAAccount (0x3333) with native Google Authenticator TOTP approval dialog. Copyright (c) 2026 XQ. All Rights Reserved.",
+  "author": "XQ",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "private": true,
+  "main": "dist/bundle.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xqqxnft/seed-proof-2fa-vault.git"
+  },
+  "scripts": {
+    "build": "node scripts/build-snap.mjs",
+    "serve": "node scripts/serve-snap.mjs",
+    "manifest": "node scripts/build-snap.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@metamask/keyring-api": "latest",
+    "@metamask/keyring-snap-sdk": "^10.0.3",
+    "@metamask/snaps-sdk": "13.0.1",
+    "@metamask/utils": "latest"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@metamask/snaps-cli": "latest",
+    "tsx": "^4.23.16",
+    "typescript": "^5.8.3"
+  }
+}
